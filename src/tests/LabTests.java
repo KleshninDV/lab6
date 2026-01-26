@@ -29,9 +29,9 @@ public class LabTests {
         @ToString(Mode.NO)
         String hiddenField = "HideMe";
 
-        int defaultField = 100; // По умолчанию должно показываться, так как класс @ToString
+        int defaultField = 100;
 
-        String nonAnnotatedField = "DefaultShow"; // Тоже должно показываться
+        String nonAnnotatedField = "DefaultShow";
     }
 
     /**
@@ -52,7 +52,6 @@ public class LabTests {
         Assertions.assertFalse(result.contains("hiddenField"), "Поле с Mode.NO не должно отображаться");
         Assertions.assertFalse(result.contains("HideMe"), "Значение скрытого поля не должно отображаться");
 
-        // Вывод для наглядности (опционально)
         System.out.println("Result string: " + result);
     }
 
@@ -71,7 +70,6 @@ public class LabTests {
         Assertions.assertTrue(classes.contains(Integer.class));
 
         // 2. Проверка выброса исключения IllegalArgumentException при пустом массиве
-        // В JUnit 5 используется assertThrows
         Assertions.assertThrows(IllegalArgumentException.class, () -> {
             AnnotationHandler.processValidate(ValidateErrorExample.class);
         }, "Должно быть выброшено исключение при пустом списке валидации");
