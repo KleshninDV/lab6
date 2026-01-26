@@ -57,7 +57,7 @@ public class AnnotationHandler {
         StringBuilder sb = new StringBuilder();
         sb.append(clazz.getSimpleName()).append("{");
 
-        // Проверяем, помечен ли сам класс аннотацией (не обязательно по условию задачи, но логично)
+        // Проверяем, помечен ли сам класс аннотацией
         boolean isClassAnnotated = clazz.isAnnotationPresent(ToString.class);
 
         Field[] fields = clazz.getDeclaredFields();
@@ -67,18 +67,12 @@ public class AnnotationHandler {
             field.setAccessible(true);
             boolean include = true;
 
-            // Логика: если поле помечено @ToString, смотрим на Value.
-            // Если поле НЕ помечено, но класс помечен @ToString, включаем поле (default behavior).
             if (field.isAnnotationPresent(ToString.class)) {
                 ToString annotation = field.getAnnotation(ToString.class);
                 if (annotation.value() == Mode.NO) {
                     include = false;
                 }
             } else if (!isClassAnnotated) {
-                // Если ни класс, ни поле не помечены - обычно toString не включает их в "спец" режим,
-                // но для задачи предположим, что включаем только если класс помечен или поле явно YES.
-                // Здесь для простоты: если поле без аннотации и класс без аннотации -> пропускаем.
-                // Но в примере модели класс помечен.
                 include = false;
             }
 
